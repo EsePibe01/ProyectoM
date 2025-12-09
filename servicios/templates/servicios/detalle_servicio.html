@@ -18,11 +18,18 @@
             align-items: flex-start;
         }
 
-        /* BOTÓN VOLVER */
-        .btn-home {
+        /* NUEVO CONTENEDOR DE ACCIONES FIJAS */
+        .top-fixed-actions {
             position: fixed;
             top: 20px;
             left: 20px;
+            z-index: 100;
+            display: flex; /* Permite colocar los botones uno al lado del otro */
+            gap: 15px; /* Espacio entre los botones */
+        }
+
+        /* BOTÓN VOLVER (MODIFICADO PARA USAR EL CONTENEDOR) */
+        .btn-home {
             background: #2196F3;
             color: white;
             padding: 12px 25px;
@@ -31,7 +38,7 @@
             text-decoration: none;
             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
             transition: all 0.3s;
-            z-index: 100;
+            /* Se eliminaron las propiedades position: fixed, top y left */
         }
         .btn-home:hover {
             background: #1976D2;
@@ -89,7 +96,10 @@
 </head>
 <body>
 
-<a class="btn-home" href="{% url 'todos_servicios' %}">🏠 Volver a todos los anuncios</a>
+<div class="top-fixed-actions">
+    <a class="btn-home" href="{% url 'todos_servicios' %}">🏠 Volver a todos los anuncios</a>
+    <a class="btn-home" href="{% url 'home' %}">🏠 Volver al Inicio</a>
+</div>
 
 <div class="postit">
     <h1>{{ servicio.titulo }}</h1>
@@ -111,5 +121,4 @@
 
 </body>
 </html>
-
 

@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Plataforma Comunitaria Digital</title>
-    <!-- Fuentes modernas -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;600&family=Pacifico&display=swap" rel="stylesheet">
     <style>
         /* Animación de fondo */
@@ -70,6 +69,7 @@
             position:relative;
             opacity:0;
             animation:fadeInUp 0.8s forwards;
+            min-height: 100px; /* Ajuste para el nuevo layout */
         }
 
         @keyframes fadeInUp {
@@ -146,7 +146,6 @@
     {% for servicio in nuevos_servicios %}
         <div class="postit" style="background-color: {{ servicio|get_random_color }};">
             <div class="titulo">{{ servicio.titulo }}</div>
-            <div class="descripcion_postit">{{ servicio.descripcion|truncatechars:150 }}</div>
             <a class="ver-mas" href="{% url 'detalle_servicio' servicio.id %}">Ver más</a>
         </div>
     {% empty %}
