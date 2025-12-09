@@ -1,0 +1,149 @@
+{% load colores %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Todos los Servicios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        /* BODY Y FONDO */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee);
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            color: #333;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position:0% 50%;}
+            50% {background-position:100% 50%;}
+            100% {background-position:0% 50%;}
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1b1f3b;
+        }
+
+        /* BOTONES SUPERIORES */
+        .btn-home, .btn-crear {
+            position: fixed;
+            top: 20px;
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-home {
+            left: 20px;
+            background: #2196F3;
+        }
+        .btn-home:hover {
+            background: #1976D2;
+            transform: scale(1.05);
+        }
+
+        .btn-crear {
+            right: 20px;
+            background: #4CAF50;
+        }
+        .btn-crear:hover {
+            background: #388E3C;
+            transform: scale(1.05);
+        }
+
+        /* TABLON ESTILO MASONRY */
+        .tablon {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            align-items: start;
+            padding-bottom: 50px;
+        }
+
+        /* POST-IT */
+        .postit {
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+
+        .postit:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .titulo {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #1b1f3b;
+        }
+
+        .descripcion {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .ver-mas {
+            text-decoration: none;
+            color: white;
+            background: #ff6f61;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            align-self: flex-end;
+            transition: all 0.3s;
+        }
+
+        .ver-mas:hover {
+            background: #e65c50;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+<a class="btn-home" href="{% url 'home' %}">🏠 Volver al Home</a>
+{% if user.is_authenticated %}
+<a class="btn-crear" href="{% url 'crear_servicio' %}">➕ Crear Servicio</a>
+{% endif %}
+
+<h1>Todos los Servicios</h1>
+
+<div class="tablon">
+    {% for servicio in servicios %}
+        <div class="postit" style="background-color: {{ servicio|get_random_color }};">
+            <div class="titulo">{{ servicio.titulo }}</div>
+            <div class="descripcion">{{ servicio.descripcion|truncatechars:120 }}</div>
+            <a class="ver-mas" href="{% url 'detalle_servicio' servicio.id %}">Ver más</a>
+        </div>
+    {% empty %}
+        <p>No hay servicios disponibles.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
