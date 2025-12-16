@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Anuncios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background: #f0f2f5; padding: 20px; min-height: 100vh; }
+        
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 20px; background: white; border-radius: 15px; margin-bottom: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .btn-home { background: #2196F3; color: white; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: bold; }
+        .btn-new { background: #4CAF50; color: white; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-weight: bold; }
+        
+        h1 { text-align: center; color: #1b1f3b; font-family: 'Montserrat', sans-serif; }
+
+        .list-container { max-width: 1000px; margin: 0 auto; display: grid; gap: 20px; }
+        
+        .ad-card { background: white; padding: 20px; border-radius: 15px; display: flex; align-items: center; gap: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
+        .ad-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        
+        .ad-img { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; background: #eee; }
+        .ad-info { flex: 1; }
+        .ad-title { font-size: 1.2rem; font-weight: bold; color: #333; margin-bottom: 5px; }
+        .ad-meta { font-size: 0.9rem; color: #777; }
+        
+        .ad-actions { display: flex; gap: 10px; }
+        .btn-action { padding: 8px 15px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+        .btn-edit { background: #FFC107; color: #333; }
+        .btn-del { background: #FFEBEE; color: #D32F2F; }
+        .btn-view { background: #E3F2FD; color: #1976D2; }
+
+        @media(max-width: 600px) {
+            .ad-card { flex-direction: column; text-align: center; }
+            .ad-actions { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="{% url 'home' %}" class="btn-home">🏠 Inicio</a>
+    <a href="{% url 'crear_servicio' %}" class="btn-new">➕ Crear Nuevo</a>
+</div>
+
+<h1>Mis Publicaciones</h1>
+
+<div class="list-container">
+    {% for servicio in servicios %}
+        <div class="ad-card">
+            {% if servicio.imagen %}
+                <img src="{{ servicio.imagen.url }}" class="ad-img" alt="img">
+            {% else %}
+                <div class="ad-img" style="display:flex; align-items:center; justify-content:center; color:#ccc;">Sin foto</div>
+            {% endif %}
+            
+            <div class="ad-info">
+                <div class="ad-title">{{ servicio.titulo }}</div>
+                <div class="ad-meta">Publicado el: {{ servicio.fecha_creacion|date:"d/m/Y" }} • ${{ servicio.precio }}</div>
+            </div>
+            
+            <div class="ad-actions">
+                <a href="{% url 'detalle_servicio' servicio.id %}" class="btn-action btn-view">Ver</a>
+                <a href="{% url 'editar_servicio' servicio.id %}" class="btn-action btn-edit">Editar</a>
+                <a href="{% url 'borrar_servicio' servicio.id %}" class="btn-action btn-del">Borrar</a>
+            </div>
+        </div>
+    {% empty %}
+        <div style="text-align:center; padding: 50px;">
+            <h3>No tienes anuncios activos.</h3>
+            <p>¡Es momento de publicar algo!</p>
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

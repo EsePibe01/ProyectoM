@@ -119,3 +119,8 @@ STATIC_URL = 'static/'
 # Redirecciones de Login y Logout
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
+# ... (código existente)
+
+# Configuración de Archivos Multimedia (Fotos)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

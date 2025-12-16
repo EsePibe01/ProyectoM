@@ -3,74 +3,78 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Todos los Servicios</title>
+    <title>Buscar Servicios</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
     <style>
-        /* CSS BARRA USUARIO */
-        .user-bar {
-            position: fixed; top: 20px; right: 20px; z-index: 1000;
-            display: flex; align-items: center; gap: 15px;
-            background: rgba(255, 255, 255, 0.95); padding: 8px 20px;
-            border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            backdrop-filter: blur(5px); font-family: 'Montserrat', sans-serif;
-            animation: slideDown 0.5s ease;
-        }
-        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        /* ESTILOS BASE */
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 20px; min-height: 100vh; background: linear-gradient(135deg, #fdfbfb, #ebedee); color: #333; }
+        
+        /* BARRA USUARIO */
+        .user-bar { position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; align-items: center; gap: 15px; background: rgba(255, 255, 255, 0.95); padding: 8px 20px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); backdrop-filter: blur(5px); font-family: 'Montserrat', sans-serif; }
         .user-welcome { font-weight: 600; color: #1b1f3b; font-size: 0.95rem; }
         .btn-nav { text-decoration: none; padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
         .btn-login { background: #2196F3; color: white; }
         .btn-register { background: #FF9800; color: white; }
         .btn-publish { background: #4CAF50; color: white; display: flex; align-items: center; gap: 5px; }
         .btn-logout { background: #ff5252; color: white; }
-
-        /* ESTILOS ORIGINALES */
-        body {
-            font-family: 'Roboto', sans-serif; margin: 0; padding: 20px; min-height: 100vh;
-            background: linear-gradient(135deg, #fdfbfb, #ebedee); background-size: 400% 400%;
-            animation: gradientBG 20s ease infinite; color: #333;
-        }
-        @keyframes gradientBG { 0% {background-position:0% 50%;} 50% {background-position:100% 50%;} 100% {background-position:0% 50%;} }
-        h1 { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; text-align: center; margin-bottom: 40px; color: #1b1f3b; }
         
-        .btn-home {
-            position: fixed; top: 20px; left: 20px; padding: 12px 25px; border-radius: 15px;
-            font-weight: 600; text-decoration: none; color: white; z-index: 100;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: #2196F3; transition: all 0.3s;
-        }
-        .btn-home:hover { background: #1976D2; transform: scale(1.05); }
+        /* BOTÓN HOME FLOTANTE */
+        .btn-home { position: fixed; top: 20px; left: 20px; padding: 12px 25px; border-radius: 15px; font-weight: 600; text-decoration: none; color: white; z-index: 100; box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: #2196F3; }
 
+        /* BUSCADOR */
+        .search-container { max-width: 800px; margin: 80px auto 40px; text-align: center; background: white; padding: 25px; border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .search-form { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .search-input { flex: 1; padding: 14px; border-radius: 12px; border: 1px solid #ddd; min-width: 200px; font-size: 1rem; }
+        .search-btn { background: #673AB7; color: white; border: none; padding: 14px 30px; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 1rem; transition: 0.3s; }
+        .search-btn:hover { background: #512DA8; transform: translateY(-2px); }
+
+        /* TABLON */
+        h1 { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; text-align: center; margin-bottom: 20px; color: #1b1f3b; }
         .tablon { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; align-items: start; padding-bottom: 50px; }
-        .postit {
-            padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            transition: transform 0.3s, box-shadow 0.3s; position: relative; display: flex;
-            flex-direction: column; justify-content: space-between; min-height: 220px;
-        }
-        .postit:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 30px rgba(0,0,0,0.25); }
-        .titulo { font-weight: bold; font-size: 1.3rem; margin-bottom: 10px; color: #1b1f3b; }
+        
+        /* POST-IT CARD */
+        .postit { padding: 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); transition: transform 0.3s; position: relative; display: flex; flex-direction: column; min-height: 320px; overflow: hidden; }
+        .postit:hover { transform: translateY(-5px) scale(1.02); }
+        
+        .postit-img { width: calc(100% + 40px); margin: -20px -20px 15px -20px; height: 180px; object-fit: cover; display: block; }
+        
+        .categoria-badge { background: rgba(0,0,0,0.1); color: #333; padding: 4px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; align-self: flex-start; margin-bottom: 8px; }
+        
+        .titulo { font-weight: bold; font-size: 1.4rem; margin-bottom: 8px; color: #1b1f3b; line-height: 1.2; }
         .descripcion { font-size: 0.95rem; color: #333; margin-bottom: 15px; flex-grow: 1; }
-        .ver-mas {
-            text-decoration: none; color: white; background: #ff6f61; padding: 8px 15px;
-            border-radius: 10px; font-size: 0.85rem; font-weight: 600; align-self: flex-end; transition: all 0.3s;
-        }
-        .ver-mas:hover { background: #e65c50; transform: scale(1.05); }
+        .ver-mas { text-decoration: none; color: white; background: #ff6f61; padding: 10px 20px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; align-self: flex-end; margin-top: auto; }
+        .ver-mas:hover { background: #e65c50; }
     </style>
 </head>
 <body>
 
-<a class="btn-home" href="{% url 'home' %}">🏠 Home</a>
+<a class="btn-home" href="{% url 'home' %}">🏠 Inicio</a>
 
 <div class="user-bar">
     {% if user.is_authenticated %}
-        <span class="user-welcome">👋 Hola, {{ user.first_name|default:user.username }}</span>
+        <span class="user-welcome">👋 {{ user.first_name }}</span>
+        <a href="{% url 'mis_servicios' %}" class="btn-nav" style="background:#673AB7; color:white;">Mis Anuncios</a>
         <a href="{% url 'crear_servicio' %}" class="btn-nav btn-publish"><span>➕</span> Publicar</a>
-        <form action="{% url 'logout' %}" method="post" style="margin:0;">
-            {% csrf_token %}
-            <button type="submit" class="btn-nav btn-logout">Salir</button>
-        </form>
+        <form action="{% url 'logout' %}" method="post" style="margin:0;">{% csrf_token %}<button type="submit" class="btn-nav btn-logout">Salir</button></form>
     {% else %}
         <a href="{% url 'login' %}" class="btn-nav btn-login">Ingresar</a>
-        <a href="{% url 'registro' %}" class="btn-nav btn-register">Crear Cuenta</a>
+        <a href="{% url 'registro' %}" class="btn-nav btn-register">Registro</a>
     {% endif %}
+</div>
+
+<div class="search-container">
+    <form class="search-form" method="GET">
+        <input type="text" name="q" class="search-input" placeholder="¿Qué buscas? (ej: Gasfíter, Bicicleta...)" value="{{ request.GET.q }}">
+        <select name="categoria" class="search-input" style="flex:0.5;">
+            <option value="">Todas las categorías</option>
+            <option value="venta" {% if request.GET.categoria == "venta" %}selected{% endif %}>Ventas</option>
+            <option value="servicio" {% if request.GET.categoria == "servicio" %}selected{% endif %}>Servicios</option>
+            <option value="evento" {% if request.GET.categoria == "evento" %}selected{% endif %}>Eventos</option>
+            <option value="empleo" {% if request.GET.categoria == "empleo" %}selected{% endif %}>Empleos</option>
+            <option value="otro" {% if request.GET.categoria == "otro" %}selected{% endif %}>Otros</option>
+        </select>
+        <button type="submit" class="search-btn">🔍 Buscar</button>
+    </form>
 </div>
 
 <h1>Todos los Servicios</h1>
@@ -78,12 +82,23 @@
 <div class="tablon">
     {% for servicio in servicios %}
         <div class="postit" style="background-color: {{ servicio|get_random_color }};">
+            {% if servicio.imagen %}
+                <img src="{{ servicio.imagen.url }}" class="postit-img" alt="Foto">
+            {% else %}
+                <div style="height: 20px;"></div>
+            {% endif %}
+            
+            <span class="categoria-badge">{{ servicio.get_categoria_display }}</span>
             <div class="titulo">{{ servicio.titulo }}</div>
-            <div class="descripcion">{{ servicio.descripcion|truncatechars:120 }}</div>
+            <div class="descripcion">{{ servicio.descripcion|truncatechars:100 }}</div>
+            
             <a class="ver-mas" href="{% url 'detalle_servicio' servicio.id %}">Ver más</a>
         </div>
     {% empty %}
-        <p>No hay servicios disponibles.</p>
+        <div style="text-align:center; width:100%; grid-column: 1/-1;">
+            <p>No se encontraron resultados para tu búsqueda.</p>
+            <a href="{% url 'todos_servicios' %}" style="color:#2196F3;">Ver todo</a>
+        </div>
     {% endfor %}
 </div>
 
