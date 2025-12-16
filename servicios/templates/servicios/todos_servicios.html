@@ -6,130 +6,72 @@
     <title>Todos los Servicios</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
     <style>
-        /* BODY Y FONDO */
+        /* CSS BARRA USUARIO */
+        .user-bar {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            display: flex; align-items: center; gap: 15px;
+            background: rgba(255, 255, 255, 0.95); padding: 8px 20px;
+            border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px); font-family: 'Montserrat', sans-serif;
+            animation: slideDown 0.5s ease;
+        }
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .user-welcome { font-weight: 600; color: #1b1f3b; font-size: 0.95rem; }
+        .btn-nav { text-decoration: none; padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
+        .btn-login { background: #2196F3; color: white; }
+        .btn-register { background: #FF9800; color: white; }
+        .btn-publish { background: #4CAF50; color: white; display: flex; align-items: center; gap: 5px; }
+        .btn-logout { background: #ff5252; color: white; }
+
+        /* ESTILOS ORIGINALES */
         body {
-            font-family: 'Roboto', sans-serif;
-            margin: 0;
-            padding: 20px;
-            min-height: 100vh;
-            background: linear-gradient(135deg, #fdfbfb, #ebedee);
-            background-size: 400% 400%;
-            animation: gradientBG 20s ease infinite;
-            color: #333;
+            font-family: 'Roboto', sans-serif; margin: 0; padding: 20px; min-height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee); background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite; color: #333;
         }
-
-        @keyframes gradientBG {
-            0% {background-position:0% 50%;}
-            50% {background-position:100% 50%;}
-            100% {background-position:0% 50%;}
-        }
-
-        h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 40px;
-            color: #1b1f3b;
-        }
-
-        /* BOTONES SUPERIORES */
-        .btn-home, .btn-crear {
-            position: fixed;
-            top: 20px;
-            padding: 12px 25px;
-            border-radius: 15px;
-            font-weight: 600;
-            text-decoration: none;
-            color: white;
-            transition: all 0.3s;
-            z-index: 100;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
+        @keyframes gradientBG { 0% {background-position:0% 50%;} 50% {background-position:100% 50%;} 100% {background-position:0% 50%;} }
+        h1 { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; text-align: center; margin-bottom: 40px; color: #1b1f3b; }
+        
         .btn-home {
-            left: 20px;
-            background: #2196F3;
+            position: fixed; top: 20px; left: 20px; padding: 12px 25px; border-radius: 15px;
+            font-weight: 600; text-decoration: none; color: white; z-index: 100;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); background: #2196F3; transition: all 0.3s;
         }
-        .btn-home:hover {
-            background: #1976D2;
-            transform: scale(1.05);
-        }
+        .btn-home:hover { background: #1976D2; transform: scale(1.05); }
 
-        .btn-crear {
-            right: 20px;
-            background: #4CAF50;
-        }
-        .btn-crear:hover {
-            background: #388E3C;
-            transform: scale(1.05);
-        }
-
-        /* TABLON ESTILO MASONRY */
-        .tablon {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-            align-items: start;
-            padding-bottom: 50px;
-        }
-
-        /* POST-IT */
+        .tablon { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; align-items: start; padding-bottom: 50px; }
         .postit {
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            transition: transform 0.3s, box-shadow 0.3s;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 220px;
+            padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s; position: relative; display: flex;
+            flex-direction: column; justify-content: space-between; min-height: 220px;
         }
-
-        .postit:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
-        }
-
-        .titulo {
-            font-weight: bold;
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-            color: #1b1f3b;
-        }
-
-        .descripcion {
-            font-size: 0.95rem;
-            color: #333;
-            margin-bottom: 15px;
-            flex-grow: 1;
-        }
-
+        .postit:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 30px rgba(0,0,0,0.25); }
+        .titulo { font-weight: bold; font-size: 1.3rem; margin-bottom: 10px; color: #1b1f3b; }
+        .descripcion { font-size: 0.95rem; color: #333; margin-bottom: 15px; flex-grow: 1; }
         .ver-mas {
-            text-decoration: none;
-            color: white;
-            background: #ff6f61;
-            padding: 8px 15px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            align-self: flex-end;
-            transition: all 0.3s;
+            text-decoration: none; color: white; background: #ff6f61; padding: 8px 15px;
+            border-radius: 10px; font-size: 0.85rem; font-weight: 600; align-self: flex-end; transition: all 0.3s;
         }
-
-        .ver-mas:hover {
-            background: #e65c50;
-            transform: scale(1.05);
-        }
-
+        .ver-mas:hover { background: #e65c50; transform: scale(1.05); }
     </style>
 </head>
 <body>
 
-<a class="btn-home" href="{% url 'home' %}">🏠 Volver al Home</a>
-{% if user.is_authenticated %}
-<a class="btn-crear" href="{% url 'crear_servicio' %}">➕ Crear Servicio</a>
-{% endif %}
+<a class="btn-home" href="{% url 'home' %}">🏠 Home</a>
+
+<div class="user-bar">
+    {% if user.is_authenticated %}
+        <span class="user-welcome">👋 Hola, {{ user.first_name|default:user.username }}</span>
+        <a href="{% url 'crear_servicio' %}" class="btn-nav btn-publish"><span>➕</span> Publicar</a>
+        <form action="{% url 'logout' %}" method="post" style="margin:0;">
+            {% csrf_token %}
+            <button type="submit" class="btn-nav btn-logout">Salir</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn-nav btn-login">Ingresar</a>
+        <a href="{% url 'registro' %}" class="btn-nav btn-register">Crear Cuenta</a>
+    {% endif %}
+</div>
 
 <h1>Todos los Servicios</h1>
 

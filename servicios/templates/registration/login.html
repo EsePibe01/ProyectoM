@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión | ProyectoM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1b1f3b;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 8px; color: #555; font-weight: 600; font-size: 0.9rem; }
+        input {
+            width: 100%; padding: 12px; border: 2px solid #e0e0e0;
+            border-radius: 12px; font-size: 1rem; box-sizing: border-box;
+            transition: border-color 0.3s; font-family: inherit;
+        }
+        input:focus { outline: none; border-color: #2196F3; }
+        button {
+            width: 100%; padding: 14px; background: #2196F3; color: white;
+            border: none; border-radius: 12px; font-size: 1rem; font-weight: bold;
+            cursor: pointer; transition: background 0.3s, transform 0.2s; margin-top: 10px;
+        }
+        button:hover { background: #1976D2; transform: scale(1.02); }
+        .footer-links { margin-top: 25px; font-size: 0.9rem; color: #666; }
+        .footer-links a { color: #2196F3; text-decoration: none; font-weight: 600; }
+        .btn-home { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #555; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <a href="{% url 'home' %}" class="btn-home">← Volver al inicio</a>
+        <h2>Bienvenido</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Usuario</label>
+                {{ form.username }}
+            </div>
+            <div class="form-group">
+                <label for="id_password">Contraseña</label>
+                {{ form.password }}
+            </div>
+            <button type="submit">Iniciar Sesión</button>
+        </form>
+        <div class="footer-links">
+            ¿No tienes cuenta? <br>
+            <a href="{% url 'registro' %}">Regístrate gratis aquí</a>
+        </div>
+    </div>
+</body>
+</html>

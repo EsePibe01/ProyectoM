@@ -6,135 +6,79 @@
     <title>Plataforma Comunitaria Digital</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;600&family=Pacifico&display=swap" rel="stylesheet">
     <style>
-        /* Animación de fondo */
+        /* ESTILOS BARRA DE USUARIO (NAVBAR) */
+        .user-bar {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            display: flex; align-items: center; gap: 15px;
+            background: rgba(255, 255, 255, 0.95); padding: 8px 20px;
+            border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px); font-family: 'Montserrat', sans-serif;
+            animation: slideDown 0.5s ease;
+        }
+        @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .user-welcome { font-weight: 600; color: #1b1f3b; font-size: 0.95rem; }
+        .btn-nav {
+            text-decoration: none; padding: 8px 16px; border-radius: 20px;
+            font-weight: 600; font-size: 0.9rem; transition: all 0.3s ease; border: none; cursor: pointer;
+        }
+        .btn-login { background: #2196F3; color: white; }
+        .btn-login:hover { background: #1976D2; }
+        .btn-register { background: #FF9800; color: white; }
+        .btn-register:hover { background: #F57C00; }
+        .btn-publish { background: #4CAF50; color: white; display: flex; align-items: center; gap: 5px; }
+        .btn-publish:hover { background: #388E3C; transform: translateY(-2px); }
+        .btn-logout { background: #ff5252; color: white; }
+        .btn-logout:hover { background: #d32f2f; }
+
+        /* ESTILOS GENERALES */
         body {
-            font-family:'Roboto', sans-serif;
-            margin:0;
-            padding:20px;
-            min-height:100vh;
+            font-family:'Roboto', sans-serif; margin:0; padding:20px; min-height:100vh;
             background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
-            background-size: 400% 400%;
-            animation: gradientBG 20s ease infinite;
-            color:#333;
+            background-size: 400% 400%; animation: gradientBG 20s ease infinite; color:#333;
         }
-
-        @keyframes gradientBG {
-            0% {background-position:0% 50%;}
-            50% {background-position:100% 50%;}
-            100% {background-position:0% 50%;}
-        }
-
-        h1 {
-            font-family:'Pacifico', cursive;
-            font-size:3rem;
-            text-align:center;
-            margin-bottom:10px;
-            color:#1b1f3b;
-        }
-
-        h2 {
-            font-family:'Montserrat', sans-serif;
-            font-size:2rem;
-            text-align:center;
-            margin-top:40px;
-            color:#1b1f3b;
-        }
-
-        p.descripcion {
-            max-width:900px;
-            text-align:center;
-            font-size:1.1rem;
-            margin:10px auto 40px auto;
-            color:#222;
-        }
-
-        /* Masonry Grid tipo Pinterest */
-        .tablon {
-            column-count: 3;
-            column-gap: 25px;
-        }
-
+        @keyframes gradientBG { 0% {background-position:0% 50%;} 50% {background-position:100% 50%;} 100% {background-position:0% 50%;} }
+        h1 { font-family:'Pacifico', cursive; font-size:3rem; text-align:center; margin-bottom:10px; color:#1b1f3b; }
+        h2 { font-family:'Montserrat', sans-serif; font-size:2rem; text-align:center; margin-top:40px; color:#1b1f3b; }
+        p.descripcion { max-width:900px; text-align:center; font-size:1.1rem; margin:10px auto 40px auto; color:#222; }
+        .tablon { column-count: 3; column-gap: 25px; }
         @media(max-width:1200px) { .tablon { column-count:2; } }
         @media(max-width:768px) { .tablon { column-count:1; } }
-
         .postit {
-            display:inline-block;
-            width:100%;
-            margin-bottom:25px;
-            border-radius:20px;
-            padding:25px;
-            box-shadow:0 12px 25px rgba(0,0,0,0.2);
-            transition: transform 0.3s, box-shadow 0.3s;
-            font-family:'Montserrat', sans-serif;
-            position:relative;
-            opacity:0;
-            animation:fadeInUp 0.8s forwards;
-            min-height: 100px; /* Ajuste para el nuevo layout */
+            display:inline-block; width:100%; margin-bottom:25px; border-radius:20px; padding:25px;
+            box-shadow:0 12px 25px rgba(0,0,0,0.2); transition: transform 0.3s, box-shadow 0.3s;
+            font-family:'Montserrat', sans-serif; position:relative; opacity:0; animation:fadeInUp 0.8s forwards; min-height: 100px;
         }
-
-        @keyframes fadeInUp {
-            0% {opacity:0; transform:translateY(20px);}
-            100% {opacity:1; transform:translateY(0);}
-        }
-
-        .postit:hover {
-            transform: translateY(-10px) rotate(-1.5deg) scale(1.02);
-            box-shadow:0 18px 35px rgba(0,0,0,0.25);
-        }
-
-        .titulo {
-            font-size:1.5rem;
-            font-weight:700;
-            margin-bottom:15px;
-            color:#1b1f3b;
-        }
-
-        .descripcion_postit {
-            font-size:1rem;
-            color:#333;
-            margin-bottom:20px;
-        }
-
+        @keyframes fadeInUp { 0% {opacity:0; transform:translateY(20px);} 100% {opacity:1; transform:translateY(0);} }
+        .postit:hover { transform: translateY(-10px) rotate(-1.5deg) scale(1.02); box-shadow:0 18px 35px rgba(0,0,0,0.25); }
+        .titulo { font-size:1.5rem; font-weight:700; margin-bottom:15px; color:#1b1f3b; }
         .ver-mas {
-            position:absolute;
-            bottom:20px;
-            right:20px;
-            text-decoration:none;
-            background:#ff6f61;
-            color:white;
-            padding:10px 16px;
-            border-radius:10px;
-            font-weight:500;
-            transition:all 0.3s;
+            position:absolute; bottom:20px; right:20px; text-decoration:none; background:#ff6f61;
+            color:white; padding:10px 16px; border-radius:10px; font-weight:500; transition:all 0.3s;
         }
-
-        .ver-mas:hover {
-            background:#e65c50;
-            transform: scale(1.05);
-        }
-
+        .ver-mas:hover { background:#e65c50; transform: scale(1.05); }
         .btn-ver-mas {
-            display:block;
-            text-decoration:none;
-            width:max-content;
-            margin:40px auto 20px auto;
-            padding:14px 30px;
-            background:#2196F3;
-            color:white;
-            font-weight:600;
-            font-size:1rem;
-            border-radius:10px;
-            text-align:center;
-            transition:all 0.3s;
+            display:block; text-decoration:none; width:max-content; margin:40px auto 20px auto;
+            padding:14px 30px; background:#2196F3; color:white; font-weight:600; font-size:1rem;
+            border-radius:10px; text-align:center; transition:all 0.3s;
         }
-
-        .btn-ver-mas:hover {
-            background:#1976D2;
-            transform: scale(1.05);
-        }
+        .btn-ver-mas:hover { background:#1976D2; transform: scale(1.05); }
     </style>
 </head>
 <body>
+
+<div class="user-bar">
+    {% if user.is_authenticated %}
+        <span class="user-welcome">👋 Hola, {{ user.first_name|default:user.username }}</span>
+        <a href="{% url 'crear_servicio' %}" class="btn-nav btn-publish"><span>➕</span> Publicar</a>
+        <form action="{% url 'logout' %}" method="post" style="margin:0;">
+            {% csrf_token %}
+            <button type="submit" class="btn-nav btn-logout">Salir</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}" class="btn-nav btn-login">Ingresar</a>
+        <a href="{% url 'registro' %}" class="btn-nav btn-register">Crear Cuenta</a>
+    {% endif %}
+</div>
 
 <h1>Plataforma Comunitaria Digital</h1>
 <p class="descripcion">
@@ -156,15 +100,9 @@
 <a class="btn-ver-mas" href="{% url 'todos_servicios' %}">Ver más anuncios</a>
 
 <script>
-    // Aparecen los postits secuencialmente
     const postits = document.querySelectorAll('.postit');
-    postits.forEach((el, i) => {
-        el.style.animationDelay = `${i*0.1}s`;
-    });
+    postits.forEach((el, i) => { el.style.animationDelay = `${i*0.1}s`; });
 </script>
 
 </body>
 </html>
-
-
-
