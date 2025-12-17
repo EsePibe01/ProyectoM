@@ -7,13 +7,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Roboto', sans-serif; margin: 0; padding: 80px 20px; min-height: 100vh;
-            background: linear-gradient(135deg, #fefefe, #e3f2fd);
-            display: flex; justify-content: center; align-items: flex-start;
-        }
-        
-        /* BARRA USUARIO */
+        body { font-family: 'Roboto', sans-serif; margin: 0; padding: 80px 20px; min-height: 100vh; background: linear-gradient(135deg, #fefefe, #e3f2fd); display: flex; justify-content: center; align-items: flex-start; }
         .user-bar { position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; align-items: center; gap: 15px; background: rgba(255, 255, 255, 0.95); padding: 8px 20px; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); backdrop-filter: blur(5px); font-family: 'Montserrat', sans-serif; }
         .user-welcome { font-weight: 600; color: #1b1f3b; font-size: 0.95rem; }
         .btn-nav { text-decoration: none; padding: 8px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
@@ -21,43 +15,30 @@
         .btn-register { background: #FF9800; color: white; }
         .btn-publish { background: #4CAF50; color: white; display: flex; align-items: center; gap: 5px; }
         .btn-logout { background: #ff5252; color: white; }
-
         .top-fixed-actions { position: fixed; top: 20px; left: 20px; z-index: 100; display: flex; gap: 15px; }
         .btn-home { background: #2196F3; color: white; padding: 12px 25px; border-radius: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: all 0.3s; }
         .btn-home:hover { background: #1976D2; transform: scale(1.05); }
-
-        .postit {
-            background-color: {{ servicio|get_random_color }}; border-radius: 20px; padding: 40px;
-            max-width: 700px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            position: relative; animation: fadeIn 0.8s ease forwards;
-        }
+        .postit { background-color: {{ servicio|get_random_color }}; border-radius: 20px; padding: 40px; max-width: 700px; width: 100%; box-shadow: 0 20px 40px rgba(0,0,0,0.3); position: relative; animation: fadeIn 0.8s ease forwards; }
         @keyframes fadeIn { 0% {opacity:0; transform: translateY(20px);} 100% {opacity:1; transform: translateY(0);} }
-
         h1 { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; margin-bottom: 20px; color: #1b1f3b; text-align: center; }
-        
         .main-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); background: white; }
-        
         .info-row { display: flex; gap: 15px; margin-bottom: 15px; font-size: 1.05rem; align-items: flex-start; }
         .info-row i { width: 30px; text-align: center; color: #1b1f3b; margin-top: 3px; }
         .info-label { font-weight: bold; color: #1b1f3b; min-width: 100px; }
         .badge-cat { background: rgba(255,255,255,0.6); padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; display: inline-block; margin-bottom: 20px; }
-        
-        /* SECCIÓN DUEÑO */
         .owner-actions { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
         .owner-label { font-size: 0.9rem; color: #555; font-style: italic; }
         .owner-btns a { text-decoration: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; margin-left: 10px; }
     </style>
 </head>
 <body>
-
 <div class="top-fixed-actions">
     <a class="btn-home" href="{% url 'todos_servicios' %}">🏠 Volver</a>
     <a class="btn-home" href="{% url 'home' %}">🏠 Inicio</a>
 </div>
-
 <div class="user-bar">
     {% if user.is_authenticated %}
-        <span class="user-welcome">👋 {{ user.first_name }}</span>
+        <span class="user-welcome">👋 <a href="{% url 'ver_perfil' user.username %}" style="color:inherit; text-decoration:none;">{{ user.first_name }}</a></span>
         <a href="{% url 'mis_servicios' %}" class="btn-nav" style="background:#673AB7; color:white;">Mis Anuncios</a>
         <a href="{% url 'crear_servicio' %}" class="btn-nav btn-publish"><span>➕</span> Publicar</a>
         <form action="{% url 'logout' %}" method="post" style="margin:0;">{% csrf_token %}<button type="submit" class="btn-nav btn-logout">Salir</button></form>
@@ -66,29 +47,18 @@
         <a href="{% url 'registro' %}" class="btn-nav btn-register">Registro</a>
     {% endif %}
 </div>
-
 <div class="postit">
     {% if servicio.imagen %}
         <img src="{{ servicio.imagen.url }}" class="main-img" alt="Foto del servicio">
     {% endif %}
-
-    <div style="text-align: center;">
-        <span class="badge-cat">{{ servicio.get_categoria_display }}</span>
-    </div>
-
+    <div style="text-align: center;"><span class="badge-cat">{{ servicio.get_categoria_display }}</span></div>
     <h1>{{ servicio.titulo }}</h1>
-    
-    <div class="info-row">
-        <i class="fas fa-align-left"></i>
-        <div>{{ servicio.descripcion|linebreaks }}</div>
-    </div>
-    
+    <div class="info-row"><i class="fas fa-align-left"></i><div>{{ servicio.descripcion|linebreaks }}</div></div>
     <div class="info-row"><i class="fas fa-clock"></i> <div><strong>Horario:</strong> {{ servicio.horario }}</div></div>
     <div class="info-row"><i class="fas fa-dollar-sign"></i> <div><strong>Precio:</strong> {{ servicio.precio }}</div></div>
     <div class="info-row"><i class="fas fa-phone"></i> <div><strong>Teléfono:</strong> {{ servicio.telefono }}</div></div>
-    <div class="info-row"><i class="fas fa-user"></i> <div><strong>Publicado por:</strong> {{ servicio.autor_nombre|default:servicio.usuario.username }}</div></div>
+    <div class="info-row"><i class="fas fa-user"></i> <div><strong>Publicado por:</strong> <a href="{% url 'ver_perfil' servicio.usuario.username %}">{{ servicio.autor_nombre|default:servicio.usuario.username }}</a></div></div>
     <div class="info-row"><i class="fas fa-calendar-alt"></i> <div><strong>Fecha:</strong> {{ servicio.fecha_creacion|date:"d/m/Y" }}</div></div>
-
     {% if request.user == servicio.usuario %}
         <div class="owner-actions">
             <span class="owner-label">✨ Eres el autor de este anuncio</span>
@@ -99,6 +69,5 @@
         </div>
     {% endif %}
 </div>
-
 </body>
 </html>

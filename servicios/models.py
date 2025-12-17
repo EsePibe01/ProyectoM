@@ -5,10 +5,18 @@ from django.dispatch import receiver
 from django.utils import timezone
 from datetime import timedelta
 
-# --- MODELO PERFIL ---
+# --- MODELO PERFIL (Actualizado) ---
 class Perfil(models.Model):
     usuario = models.OneToOneField(User, on_delete=models.CASCADE, related_name='perfil')
-    telefono = models.CharField(max_length=20, help_text="Teléfono de contacto para tus anuncios", blank=True, null=True)
+    telefono = models.CharField(max_length=20, help_text="Teléfono de contacto", blank=True, null=True)
+    
+    # Nuevos campos estilo Steam/LinkedIn
+    imagen_perfil = models.ImageField(upload_to='perfiles/avatars/', blank=True, null=True)
+    imagen_portada = models.ImageField(upload_to='perfiles/portadas/', blank=True, null=True)
+    titulo = models.CharField(max_length=100, blank=True, help_text="Ej: 'Maestro Carpintero', 'Gamer'")
+    biografia = models.TextField(blank=True, max_length=500)
+    ubicacion = models.CharField(max_length=100, blank=True, help_text="Ej: Santiago, Chile")
+    link_web = models.URLField(blank=True, null=True)
 
     def __str__(self):
         return f"Perfil de {self.usuario.username}"
@@ -17,7 +25,17 @@ class Perfil(models.Model):
 def asegurar_perfil_usuario(sender, instance, **kwargs):
     Perfil.objects.get_or_create(usuario=instance)
 
-# --- MODELO SERVICIO ---
+# --- MODELO GALERÍA DE USUARIO (Nuevo) ---
+class FotoGaleria(models.Model):
+    perfil = models.ForeignKey(Perfil, on_delete=models.CASCADE, related_name='fotos_galeria')
+    imagen = models.ImageField(upload_to='perfiles/galeria/')
+    descripcion = models.CharField(max_length=100, blank=True)
+    fecha_subida = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Foto de {self.perfil.usuario.username}"
+
+# --- MODELO SERVICIO (Sin cambios) ---
 class Servicio(models.Model):
     CATEGORIAS = [
         ('venta', 'Ventas'),

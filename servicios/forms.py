@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.models import User
-from .models import Servicio
+from .models import Servicio, Perfil, FotoGaleria
 
 class RegistroUsuarioForm(forms.ModelForm):
     nombre = forms.CharField(max_length=100, required=True, label="Nombre Completo")
@@ -27,10 +27,34 @@ class RegistroUsuarioForm(forms.ModelForm):
 class ServicioForm(forms.ModelForm):
     class Meta:
         model = Servicio
-        fields = ['titulo', 'categoria', 'descripcion', 'imagen', 'horario', 'precio'] # Campos actualizados
+        fields = ['titulo', 'categoria', 'descripcion', 'imagen', 'horario', 'precio']
         widgets = {
             'titulo': forms.TextInput(attrs={'placeholder': 'Ej: Vendo bicicleta'}),
             'descripcion': forms.Textarea(attrs={'placeholder': 'Detalles...'}),
             'horario': forms.TextInput(attrs={'placeholder': 'Ej: L-V 9-18hrs'}),
             'precio': forms.TextInput(attrs={'placeholder': 'Ej: $50.000'}),
+        }
+
+# --- NUEVOS FORMULARIOS ---
+class PerfilForm(forms.ModelForm):
+    class Meta:
+        model = Perfil
+        fields = ['imagen_perfil', 'imagen_portada', 'titulo', 'biografia', 'ubicacion', 'telefono', 'link_web']
+        labels = {
+            'titulo': 'Título o Profesión',
+            'imagen_perfil': 'Avatar',
+            'imagen_portada': 'Banner de Fondo',
+            'link_web': 'Sitio Web / Red Social'
+        }
+        widgets = {
+            'biografia': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Cuéntanos sobre ti...'}),
+            'titulo': forms.TextInput(attrs={'placeholder': 'Ej: Desarrollador Web'}),
+        }
+
+class FotoGaleriaForm(forms.ModelForm):
+    class Meta:
+        model = FotoGaleria
+        fields = ['imagen', 'descripcion']
+        widgets = {
+            'descripcion': forms.TextInput(attrs={'placeholder': 'Descripción corta'}),
         }

@@ -1,0 +1,174 @@
+{% load colores %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil de {{ usuario_perfil.username }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Roboto', sans-serif; background: #1b2838; color: #c6d4df; min-height: 100vh; }
+        
+        /* HEADER PORTADA */
+        .profile-header { position: relative; width: 100%; height: 250px; background: #333; overflow: hidden; }
+        .cover-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+        
+        /* CONTENEDOR PRINCIPAL */
+        .profile-container { max-width: 960px; margin: 0 auto; padding: 0 20px; position: relative; top: -60px; display: flex; gap: 20px; flex-wrap: wrap; }
+        
+        /* COLUMNA IZQUIERDA (INFO) */
+        .left-col { flex: 1; min-width: 280px; max-width: 300px; }
+        .avatar-box { position: relative; margin-bottom: 15px; }
+        .avatar-img { width: 160px; height: 160px; border-radius: 5px; border: 4px solid #1b2838; box-shadow: 0 4px 10px rgba(0,0,0,0.5); object-fit: cover; background: #2a475e; }
+        
+        .user-info-card { background: rgba(23, 26, 33, 0.9); padding: 20px; border-radius: 5px; backdrop-filter: blur(5px); box-shadow: 0 0 15px rgba(0,0,0,0.3); border: 1px solid #2a475e; }
+        .username { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: bold; color: #ffffff; margin-bottom: 5px; text-shadow: 1px 1px 3px black; }
+        .user-title { color: #66c0f4; font-weight: bold; margin-bottom: 15px; font-size: 1rem; }
+        .user-bio { font-size: 0.95rem; line-height: 1.5; color: #acb2b8; margin-bottom: 20px; border-bottom: 1px solid #3d4450; padding-bottom: 15px; }
+        
+        .info-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: #8f98a0; font-size: 0.9rem; }
+        .info-item i { width: 20px; text-align: center; color: #66c0f4; }
+        
+        .btn-edit { display: block; width: 100%; text-align: center; background: #2a475e; color: #66c0f4; padding: 10px; border-radius: 4px; text-decoration: none; font-weight: bold; margin-top: 15px; transition: 0.3s; }
+        .btn-edit:hover { background: #66c0f4; color: white; }
+        
+        /* COLUMNA DERECHA (CONTENIDO) */
+        .right-col { flex: 2; min-width: 300px; padding-top: 70px; }
+        
+        .section-box { background: rgba(0,0,0,0.2); padding: 20px; border-radius: 5px; margin-bottom: 30px; }
+        .section-title { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; color: #ffffff; border-bottom: 1px solid #3d4450; padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* GALERIA GRID */
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+        .gallery-item { position: relative; aspect-ratio: 1; border-radius: 4px; overflow: hidden; border: 1px solid #000; cursor: pointer; transition: transform 0.2s; }
+        .gallery-item:hover { transform: scale(1.05); border-color: #66c0f4; }
+        .gallery-img { width: 100%; height: 100%; object-fit: cover; }
+        .delete-btn { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.7); color: #ff4d4d; border: none; border-radius: 50%; width: 25px; height: 25px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+        /* LISTA DE SERVICIOS */
+        .service-row { display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 5px; margin-bottom: 10px; transition: 0.3s; }
+        .service-row:hover { background: rgba(255,255,255,0.1); }
+        .s-img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; }
+        .s-info { flex: 1; }
+        .s-title { color: #66c0f4; font-weight: bold; text-decoration: none; font-size: 1.1rem; }
+        .s-cat { font-size: 0.8rem; background: #3d4450; padding: 2px 6px; border-radius: 10px; color: white; margin-left: 10px; }
+        .s-meta { font-size: 0.85rem; color: #8f98a0; margin-top: 4px; }
+
+        .btn-back-home { position: fixed; top: 20px; left: 20px; background: rgba(0,0,0,0.5); color: white; padding: 8px 15px; border-radius: 20px; text-decoration: none; font-weight: bold; backdrop-filter: blur(5px); z-index: 100; }
+        
+        /* FORMULARIO SUBIR FOTO OCULTO */
+        .upload-form { background: #2a475e; padding: 15px; border-radius: 5px; margin-bottom: 20px; display: none; }
+        .btn-toggle-upload { font-size: 0.9rem; background: #66c0f4; color: #1b2838; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<a href="{% url 'home' %}" class="btn-back-home">🏠 Volver al Inicio</a>
+
+<div class="profile-header">
+    {% if perfil.imagen_portada %}
+        <img src="{{ perfil.imagen_portada.url }}" class="cover-img" alt="Portada">
+    {% else %}
+        <div style="width:100%; height:100%; background: linear-gradient(90deg, #141E30 0%, #243B55 100%);"></div>
+    {% endif %}
+</div>
+
+<div class="profile-container">
+    
+    <div class="left-col">
+        <div class="avatar-box">
+            {% if perfil.imagen_perfil %}
+                <img src="{{ perfil.imagen_perfil.url }}" class="avatar-img" alt="Avatar">
+            {% else %}
+                <img src="https://via.placeholder.com/160/2a475e/ffffff?text={{ usuario_perfil.username|slice:':2'|upper }}" class="avatar-img" alt="Avatar">
+            {% endif %}
+        </div>
+
+        <div class="user-info-card">
+            <div class="username">{{ usuario_perfil.first_name|default:usuario_perfil.username }}</div>
+            <div class="user-title">{{ perfil.titulo|default:"Miembro de la Comunidad" }}</div>
+            
+            <div class="user-bio">
+                {{ perfil.biografia|default:"Este usuario aún no ha escrito una biografía."|linebreaks }}
+            </div>
+
+            <div class="info-item"><i class="fas fa-map-marker-alt"></i> {{ perfil.ubicacion|default:"Desconocido" }}</div>
+            <div class="info-item"><i class="fas fa-calendar-alt"></i> Se unió el {{ usuario_perfil.date_joined|date:"d M, Y" }}</div>
+            {% if perfil.link_web %}
+                <div class="info-item"><i class="fas fa-link"></i> <a href="{{ perfil.link_web }}" style="color:#8f98a0;" target="_blank">Sitio Web</a></div>
+            {% endif %}
+            
+            {% if request.user == usuario_perfil %}
+                <a href="{% url 'editar_perfil' %}" class="btn-edit">✏️ Editar Perfil</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="right-col">
+        
+        <div class="section-box">
+            <div class="section-title">
+                <span>📸 Escaparate (Galería)</span>
+                {% if request.user == usuario_perfil %}
+                    <button class="btn-toggle-upload" onclick="document.getElementById('upload-box').style.display = document.getElementById('upload-box').style.display === 'block' ? 'none' : 'block'">+ Subir Foto</button>
+                {% endif %}
+            </div>
+
+            {% if request.user == usuario_perfil %}
+                <div id="upload-box" class="upload-form">
+                    <form action="{% url 'agregar_foto_galeria' %}" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div style="margin-bottom:10px;">
+                            <input type="file" name="imagen" required style="color:white;">
+                        </div>
+                        <div style="margin-bottom:10px;">
+                            <input type="text" name="descripcion" placeholder="Descripción..." style="width:90%; padding:8px; border-radius:4px; border:none;">
+                        </div>
+                        <button type="submit" style="background:#4CAF50; border:none; color:white; padding:8px 16px; border-radius:4px; cursor:pointer;">Guardar Foto</button>
+                    </form>
+                </div>
+            {% endif %}
+
+            <div class="gallery-grid">
+                {% for foto in galeria %}
+                    <div class="gallery-item" title="{{ foto.descripcion }}">
+                        <img src="{{ foto.imagen.url }}" class="gallery-img">
+                        {% if request.user == usuario_perfil %}
+                            <a href="{% url 'borrar_foto_galeria' foto.id %}" class="delete-btn" onclick="return confirm('¿Borrar foto?')">×</a>
+                        {% endif %}
+                    </div>
+                {% empty %}
+                    <p style="color:#8f98a0; font-style:italic;">No hay fotos en el escaparate.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="section-box">
+            <div class="section-title">📢 Publicaciones Activas</div>
+            
+            {% for servicio in servicios %}
+                <div class="service-row">
+                    {% if servicio.imagen %}
+                        <img src="{{ servicio.imagen.url }}" class="s-img">
+                    {% else %}
+                        <div class="s-img" style="background:#3d4450; display:flex; align-items:center; justify-content:center;">📷</div>
+                    {% endif %}
+                    
+                    <div class="s-info">
+                        <div>
+                            <a href="{% url 'detalle_servicio' servicio.id %}" class="s-title">{{ servicio.titulo }}</a>
+                            <span class="s-cat">{{ servicio.get_categoria_display }}</span>
+                        </div>
+                        <div class="s-meta">${{ servicio.precio }} • {{ servicio.fecha_creacion|timesince }} atrás</div>
+                    </div>
+                </div>
+            {% empty %}
+                <p style="color:#8f98a0;">Este usuario no tiene anuncios activos.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

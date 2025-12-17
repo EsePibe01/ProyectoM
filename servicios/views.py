@@ -1,13 +1,14 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
 from django.utils import timezone
 from django.db.models import Q
 from datetime import timedelta
 from random import sample
 
-from .models import Servicio
-from .forms import ServicioForm, RegistroUsuarioForm
+from .models import Servicio, Perfil, FotoGaleria
+from .forms import ServicioForm, RegistroUsuarioForm, PerfilForm, FotoGaleriaForm
 
 def home(request):
     nuevos_servicios = list(Servicio.objects.filter(
@@ -21,13 +22,10 @@ def home(request):
 def todos_servicios(request):
     query = request.GET.get('q')
     categoria = request.GET.get('categoria')
-    
     servicios = Servicio.objects.filter(activo=True).order_by('-fecha_creacion')
 
     if query:
-        servicios = servicios.filter(
-            Q(titulo__icontains=query) | Q(descripcion__icontains=query)
-        )
+        servicios = servicios.filter(Q(titulo__icontains=query) | Q(descripcion__icontains=query))
     if categoria:
         servicios = servicios.filter(categoria=categoria)
 
@@ -51,7 +49,6 @@ def registro(request):
 @login_required
 def crear_servicio(request):
     if request.method == 'POST':
-        # IMPORTANTE: request.FILES es necesario para subir imagenes
         form = ServicioForm(request.POST, request.FILES) 
         if form.is_valid():
             servicio = form.save(commit=False)
@@ -82,7 +79,6 @@ def editar_servicio(request, servicio_id):
             return redirect('mis_servicios')
     else:
         form = ServicioForm(instance=servicio)
-    # Reutilizamos la plantilla crear_servicio
     return render(request, 'servicios/crear_servicio.html', {'form': form, 'titulo_pag': 'Editar Servicio'})
 
 @login_required
@@ -92,3 +88,47 @@ def borrar_servicio(request, servicio_id):
         servicio.delete()
         return redirect('mis_servicios')
     return render(request, 'servicios/confirmar_borrar.html', {'servicio': servicio})
+
+# --- VISTAS DE PERFIL ---
+
+def ver_perfil(request, username):
+    usuario_perfil = get_object_or_404(User, username=username)
+    perfil, created = Perfil.objects.get_or_create(usuario=usuario_perfil)
+    
+    servicios = Servicio.objects.filter(usuario=usuario_perfil, activo=True).order_by('-fecha_creacion')
+    galeria = perfil.fotos_galeria.all().order_by('-fecha_subida')
+
+    return render(request, 'servicios/perfil.html', {
+        'usuario_perfil': usuario_perfil,
+        'perfil': perfil,
+        'servicios': servicios,
+        'galeria': galeria
+    })
+
+@login_required
+def editar_perfil(request):
+    perfil, created = Perfil.objects.get_or_create(usuario=request.user)
+    if request.method == 'POST':
+        form = PerfilForm(request.POST, request.FILES, instance=perfil)
+        if form.is_valid():
+            form.save()
+            return redirect('ver_perfil', username=request.user.username)
+    else:
+        form = PerfilForm(instance=perfil)
+    return render(request, 'servicios/editar_perfil.html', {'form': form})
+
+@login_required
+def agregar_foto_galeria(request):
+    if request.method == 'POST':
+        form = FotoGaleriaForm(request.POST, request.FILES)
+        if form.is_valid():
+            foto = form.save(commit=False)
+            foto.perfil = request.user.perfil
+            foto.save()
+    return redirect('ver_perfil', username=request.user.username)
+
+@login_required
+def borrar_foto_galeria(request, foto_id):
+    foto = get_object_or_404(FotoGaleria, id=foto_id, perfil__usuario=request.user)
+    foto.delete()
+    return redirect('ver_perfil', username=request.user.username)
